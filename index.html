@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0B1626">
-<meta name="description" content="مؤسس إيديكت للمحاماة والاستشارات القانونية">
+<meta name="description" content="شركة إيديكت للمحاماة والاستشارات القانونية">
 <meta property="og:title" content="عبدالرحمن الميموني">
-<meta property="og:description" content="مؤسس إيديكت للمحاماة والاستشارات القانونية">
+<meta property="og:description" content="شركة إيديكت للمحاماة والاستشارات القانونية">
 <meta property="og:url" content="https://1412s00500s-hue.github.io/card/">
 <meta property="og:image" content="https://1412s00500s-hue.github.io/card/og.png">
 <meta property="og:image:width" content="1200">
@@ -2628,7 +2628,7 @@ const C={
 };
 const T={
 ar:{other:'EN',otherL:'English',page:'بطاقة عبدالرحمن الميموني',
- name:'عبدالرحمن الميموني',aka:'',n:'الميموني;عبدالرحمن;;;',role:'مؤسس إيديكت',org:'للمحاماة والاستشارات القانونية',line:'مؤسس إيديكت للمحاماة والاستشارات القانونية',vorg:['إيديكت للمحاماة','إيديكت للمحاماة والاستشارات القانونية'],
+ name:'عبدالرحمن الميموني',aka:'',n:'الميموني;عبدالرحمن;;;',role:'شركة إيديكت',org:'للمحاماة والاستشارات القانونية',line:'شركة إيديكت للمحاماة والاستشارات القانونية',noTitle:1,vorg:['شركة إيديكت للمحاماة والاستشارات القانونية','شركة إيديكت للمحاماة والاستشارات القانونية'],
  acts:['واتساب','اتصال','بريد','لينكدإن','الموقع'],
  srvH:'فيمَ أخدمك؟',srvP:'اختر الموضوع وتُفتح لك محادثة واتساب برسالة جاهزة.',
  srv:['تأسيس الشركات واتفاقيات الشركاء','صياغة العقود التجارية ومراجعتها','الامتثال النظامي وحماية البيانات','عقود العمل واللوائح الداخلية','حوكمة الشركات العائلية','تأسيس الأوقاف وصياغة صكوكها'],
@@ -2640,7 +2640,7 @@ ar:{other:'EN',otherL:'English',page:'بطاقة عبدالرحمن الميمو
  need:'اكتب الاسم ورقم جوال صحيحًا.',msg:(n,o,p)=>`السلام عليكم أستاذ عبدالرحمن، هذه بياناتي:\nالاسم: ${n}${o?`\nالجهة: ${o}`:''}\nالجوال: ${p}`,
  save:'حفظ جهة الاتصال',share:'مشاركة البطاقة',shared:'نُسخت البطاقة، ألصقها حيث تريد',fail:'تعذّر الحفظ هنا، امسح الرمز بدلًا منه',hold:'اضغط مطولًا على الصورة لحفظها أو مشاركتها.',dl:'تنزيل',close:'إغلاق',city:'الرياض، المملكة العربية السعودية'},
 en:{other:'ع',otherL:'العربية',page:'Abdulrahman Almaimouni card',
- name:'Abdulrahman Almaimouni',aka:'',n:'Almaimouni;Abdulrahman;;;',role:'Founder of Edict',org:'Law & Legal Consultancy',line:'Founder, Edict Law & Legal Consultancy',vorg:['Edict Law & Legal Consultancy','Edict Law & Legal Consultancy'],
+ name:'Abdulrahman Almaimouni',aka:'',n:'Almaimouni;Abdulrahman;;;',role:'Edict',org:'Law & Legal Consultancy',line:'Edict Law & Legal Consultancy',noTitle:1,vorg:['Edict Law & Legal Consultancy','Edict Law & Legal Consultancy'],
  acts:['WhatsApp','Call','Email','LinkedIn','Website'],
  srvH:'How can I help?',srvP:'Pick a topic to open WhatsApp with a message ready to send.',
  srv:['Company formation and shareholder agreements','Drafting and reviewing commercial contracts','Regulatory compliance and data protection','Employment contracts and work regulations','Family business governance','Establishing waqfs and drafting deeds'],
@@ -2664,7 +2664,7 @@ let L=mem.get()==='en'?'en':'ar', mode='card', tt;
 
 const vcard=full=>{const t=T[L],q=s=>s.replace(/([,;\\])/g,'\\$1');
  const n=t.n;
- return ['BEGIN:VCARD','VERSION:3.0','N:'+n,'FN:'+q(`${t.name} ${t.aka}`.trim()),...(t.vorg?['ORG:'+q(t.vorg[full?1:0])]:[]),'TITLE:'+q(t.role),'TEL;TYPE=CELL:+'+C.intl,'EMAIL:'+C.email,...(full?[...C.urls.map(u=>'URL:'+u),'ADR;TYPE=WORK:;;;'+T[L].city.split(/[،,]/)[0]+';;;SA']:[]),'END:VCARD'].join('\r\n')};
+ return ['BEGIN:VCARD','VERSION:3.0','N:'+n,'FN:'+q(`${t.name} ${t.aka}`.trim()),...(t.vorg?['ORG:'+q(t.vorg[full?1:0])]:[]),...(t.noTitle?[]:['TITLE:'+q(t.role)]),'TEL;TYPE=CELL:+'+C.intl,'EMAIL:'+C.email,...(full?[...C.urls.map(u=>'URL:'+u),'ADR;TYPE=WORK:;;;'+T[L].city.split(/[،,]/)[0]+';;;SA']:[]),'END:VCARD'].join('\r\n')};
 const toast=m=>{const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2800)};
 const copy=async(s,m)=>{try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();document.execCommand('copy');a.remove()}toast(m)};
 const qrOf=s=>{qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];const q=qrcode(0,'L');q.addData(s);q.make();const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return{n,d}};
